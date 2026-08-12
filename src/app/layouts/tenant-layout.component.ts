@@ -33,7 +33,10 @@ import { VerifyBannerComponent } from '../shared/verify-banner/verify-banner.com
     </div>
 
     <div class="flex-1 min-w-0">
-      <header class="lg:hidden h-16 flex items-center px-4 bg-white border-b border-slate-200 font-bold text-emerald-700">E-Nyumba</header>
+      <header class="lg:hidden h-16 flex items-center justify-between px-4 bg-white border-b border-slate-200">
+        <span class="font-bold text-emerald-700">E-Nyumba</span>
+        <button (click)="auth.logout()" class="text-sm font-semibold text-red-600">Log out</button>
+      </header>
       <main class="p-4 sm:p-8 pb-20 lg:pb-8"><app-verify-banner /><router-outlet /></main>
     </div>
   </div>
