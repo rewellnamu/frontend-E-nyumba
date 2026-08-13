@@ -8,7 +8,7 @@ import { FooterComponent } from '../shared/footer/footer.component';
   standalone: true,
   imports: [RouterOutlet, NavbarComponent, FooterComponent],
   template: `
-    <div class="min-h-screen flex flex-col bg-white">
+    <div class="min-h-screen flex flex-col bg-mist-50">
       <app-navbar />
       <main class="flex-1">
         <router-outlet />

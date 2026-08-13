@@ -8,34 +8,43 @@ import { VerifyBannerComponent } from '../shared/verify-banner/verify-banner.com
   standalone: true,
   imports: [RouterLink, RouterLinkActive, RouterOutlet, VerifyBannerComponent],
   template: `
-  <div class="min-h-screen flex bg-slate-50">
-    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 border-r border-slate-200 bg-white">
-      <a routerLink="/" class="h-16 flex items-center gap-2 px-6 font-extrabold text-lg text-emerald-700 border-b border-slate-100">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">E</span> E-Nyumba
+  <div class="min-h-screen flex bg-mist-50">
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 border-r border-mabati-200 bg-white">
+      <a routerLink="/" class="h-18 py-3 flex items-center gap-2.5 px-6 border-b border-mabati-200">
+        <span class="stamp !rotate-0 !py-1.5 !px-2.5 h-8 w-8 !rounded-full text-murram-500 border-2 shrink-0">E</span>
+        <span class="font-display font-semibold text-lg text-ink-900">E-Nyumba</span>
       </a>
-      <nav class="flex-1 px-3 py-6 space-y-1 text-sm font-medium text-slate-600">
-        <a routerLink="/tenant" routerLinkActive="bg-emerald-50 text-emerald-700" [routerLinkActiveOptions]="{exact:true}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 transition">🏠 My Lease</a>
-        <a routerLink="/tenant/pay" routerLinkActive="bg-emerald-50 text-emerald-700" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 transition">💳 Pay Rent</a>
-        <a routerLink="/tenant/payments" routerLinkActive="bg-emerald-50 text-emerald-700" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 transition">🧾 Payment History</a>
-        <a routerLink="/listings" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 transition">🔍 Browse Listings</a>
+      <nav class="flex-1 px-3 py-6 space-y-1 text-sm font-medium text-ink-500">
+        <a routerLink="/tenant" routerLinkActive="bg-murram-50 text-murram-600" [routerLinkActiveOptions]="{exact:true}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 hover:bg-mabati-50 transition-colors">
+          <span class="font-mono text-xs">01</span> My Lease
+        </a>
+        <a routerLink="/tenant/pay" routerLinkActive="bg-murram-50 text-murram-600" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 hover:bg-mabati-50 transition-colors">
+          <span class="font-mono text-xs">02</span> Pay Rent
+        </a>
+        <a routerLink="/tenant/payments" routerLinkActive="bg-murram-50 text-murram-600" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 hover:bg-mabati-50 transition-colors">
+          <span class="font-mono text-xs">03</span> Payment History
+        </a>
+        <a routerLink="/listings" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 hover:bg-mabati-50 transition-colors">
+          <span class="font-mono text-xs">04</span> Browse Listings
+        </a>
       </nav>
-      <div class="p-4 border-t border-slate-100">
-        <p class="text-sm font-semibold text-slate-800">{{ auth.user()?.firstName }} {{ auth.user()?.lastName }}</p>
-        <p class="text-xs text-slate-400 truncate">{{ auth.user()?.email }}</p>
-        <button (click)="auth.logout()" class="mt-3 w-full text-left text-sm font-medium text-red-600 hover:underline">Log out</button>
+      <div class="p-5 border-t border-mabati-200">
+        <p class="text-sm font-semibold text-ink-900">{{ auth.user()?.firstName }} {{ auth.user()?.lastName }}</p>
+        <p class="text-xs text-mabati-400 truncate">{{ auth.user()?.email }}</p>
+        <button (click)="auth.logout()" class="mt-3 w-full text-left text-sm font-medium text-murram-600 hover:underline">Log out</button>
       </div>
     </aside>
 
-    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 flex justify-around py-2">
-      <a routerLink="/tenant" routerLinkActive="text-emerald-700" [routerLinkActiveOptions]="{exact:true}" class="flex flex-col items-center text-[11px] text-slate-500 px-2">🏠 Lease</a>
-      <a routerLink="/tenant/pay" routerLinkActive="text-emerald-700" class="flex flex-col items-center text-[11px] text-slate-500 px-2">💳 Pay</a>
-      <a routerLink="/tenant/payments" routerLinkActive="text-emerald-700" class="flex flex-col items-center text-[11px] text-slate-500 px-2">🧾 History</a>
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-mabati-200 flex justify-around py-2">
+      <a routerLink="/tenant" routerLinkActive="text-murram-600" [routerLinkActiveOptions]="{exact:true}" class="flex flex-col items-center text-[11px] font-medium text-mabati-500 px-2 py-1">My Lease</a>
+      <a routerLink="/tenant/pay" routerLinkActive="text-murram-600" class="flex flex-col items-center text-[11px] font-medium text-mabati-500 px-2 py-1">Pay</a>
+      <a routerLink="/tenant/payments" routerLinkActive="text-murram-600" class="flex flex-col items-center text-[11px] font-medium text-mabati-500 px-2 py-1">History</a>
     </div>
 
     <div class="flex-1 min-w-0">
-      <header class="lg:hidden h-16 flex items-center justify-between px-4 bg-white border-b border-slate-200">
-        <span class="font-bold text-emerald-700">E-Nyumba</span>
-        <button (click)="auth.logout()" class="text-sm font-semibold text-red-600">Log out</button>
+      <header class="lg:hidden h-16 flex items-center justify-between px-4 bg-white border-b border-mabati-200">
+        <span class="font-display font-semibold text-murram-600">E-Nyumba</span>
+        <button (click)="auth.logout()" class="text-sm font-semibold text-murram-600">Log out</button>
       </header>
       <main class="p-4 sm:p-8 pb-20 lg:pb-8"><app-verify-banner /><router-outlet /></main>
     </div>

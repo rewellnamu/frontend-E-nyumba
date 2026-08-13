@@ -8,45 +8,31 @@ import { Payment } from '../../../core/models';
   standalone: true,
   imports: [CommonModule],
   template: `
-  <h1 class="text-2xl font-bold text-slate-900">Payments</h1>
-  <p class="text-slate-500 mt-1">Rent collected across all your properties.</p>
+  <h1 class="font-display text-3xl text-ink-900">Payments</h1>
+  <p class="text-mabati-500 mt-1.5">Rent collected across all your properties.</p>
 
   @if (!loading && !payments.length) {
-    <div class="mt-8 rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500">No payments recorded yet.</div>
+    <div class="mt-8 rounded-2xl border border-dashed border-mabati-300 p-10 text-center text-mabati-500">No payments recorded yet.</div>
   }
 
-  <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-100 shadow-sm">
-    <table class="w-full text-sm">
-      <thead class="bg-slate-50 text-slate-500 text-left">
-        <tr>
-          <th class="px-4 py-3 font-medium">Tenant</th>
-          <th class="px-4 py-3 font-medium">Property</th>
-          <th class="px-4 py-3 font-medium">Amount</th>
-          <th class="px-4 py-3 font-medium">Method</th>
-          <th class="px-4 py-3 font-medium">Status</th>
-          <th class="px-4 py-3 font-medium">Date</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        @for (p of payments; track p.id) {
-          <tr>
-            <td class="px-4 py-3 text-slate-800">{{ p.tenant?.firstName }} {{ p.tenant?.lastName }}</td>
-            <td class="px-4 py-3 text-slate-600">{{ p.lease?.unit?.property?.title ?? '—' }}</td>
-            <td class="px-4 py-3 font-medium text-slate-800">KES {{ +p.amount | number }}</td>
-            <td class="px-4 py-3 text-slate-600">{{ p.method }}</td>
-            <td class="px-4 py-3">
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
-                [class.bg-emerald-50]="p.status==='COMPLETED'" [class.text-emerald-700]="p.status==='COMPLETED'"
-                [class.bg-amber-50]="p.status==='PENDING'" [class.text-amber-700]="p.status==='PENDING'"
-                [class.bg-red-50]="p.status==='FAILED'" [class.text-red-700]="p.status==='FAILED'">
-                {{ p.status }}
-              </span>
-            </td>
-            <td class="px-4 py-3 text-slate-500">{{ p.paidAt ? (p.paidAt | date:'mediumDate') : '—' }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+  <div class="mt-6 space-y-2.5">
+    @for (p of payments; track p.id) {
+      <div class="ticket-stub flex items-center justify-between rounded-xl border border-mabati-200 bg-white px-5 py-4">
+        <div class="flex items-center gap-4">
+          <span class="stamp text-[10px]" [class.text-tea-600]="p.status==='COMPLETED'" [class.text-gold-600]="p.status==='PENDING'" [class.text-murram-500]="p.status==='FAILED'">
+            {{ p.status }}
+          </span>
+          <div>
+            <p class="font-medium text-ink-900">{{ p.tenant?.firstName }} {{ p.tenant?.lastName }}</p>
+            <p class="text-xs text-mabati-400">{{ p.lease?.unit?.property?.title ?? '—' }} &middot; {{ p.method }}</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="font-mono font-semibold text-ink-900">KES {{ +p.amount | number }}</p>
+          <p class="text-xs text-mabati-400 font-mono">{{ p.paidAt ? (p.paidAt | date:'d MMM y') : '—' }}</p>
+        </div>
+      </div>
+    }
   </div>
   `,
 })

@@ -11,64 +11,64 @@ import { Lease } from '../../../core/models';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   template: `
-  <h1 class="text-2xl font-bold text-slate-900">Pay Rent</h1>
+  <h1 class="font-display text-3xl text-ink-900">Pay Rent</h1>
 
   @if (activeLease) {
-    <div class="mt-6 max-w-lg bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
-      <p class="text-sm text-slate-500">{{ activeLease.unit?.property?.title }} — Unit {{ activeLease.unit?.unitNumber }}</p>
-      <p class="mt-1 text-2xl font-bold text-emerald-700">KES {{ +activeLease.rentAmount | number }}</p>
+    <div class="mt-6 max-w-lg ticket-stub bg-white rounded-2xl border border-mabati-200 shadow-sm p-6">
+      <p class="text-sm text-mabati-500">{{ activeLease.unit?.property?.title }} — Unit {{ activeLease.unit?.unitNumber }}</p>
+      <p class="mt-1.5 font-mono text-3xl font-semibold text-ink-900">KES {{ +activeLease.rentAmount | number }}</p>
 
       <!-- Method toggle -->
       <div class="mt-6 grid grid-cols-2 gap-2">
-        <button type="button" (click)="method = 'MPESA'" class="rounded-lg border py-2.5 text-sm font-semibold transition"
-          [class.border-emerald-600]="method==='MPESA'" [class.text-emerald-700]="method==='MPESA'" [class.border-slate-200]="method!=='MPESA'" [class.text-slate-500]="method!=='MPESA'">
-          📱 M-Pesa
+        <button type="button" (click)="method = 'MPESA'" class="rounded-full border py-2.5 text-sm font-semibold transition-colors"
+          [class.border-murram-500]="method==='MPESA'" [class.text-murram-600]="method==='MPESA'" [class.border-mabati-200]="method!=='MPESA'" [class.text-mabati-400]="method!=='MPESA'">
+          M-Pesa
         </button>
-        <button type="button" (click)="method = 'CARD'" class="rounded-lg border py-2.5 text-sm font-semibold transition"
-          [class.border-emerald-600]="method==='CARD'" [class.text-emerald-700]="method==='CARD'" [class.border-slate-200]="method!=='CARD'" [class.text-slate-500]="method!=='CARD'">
-          💳 Card
+        <button type="button" (click)="method = 'CARD'" class="rounded-full border py-2.5 text-sm font-semibold transition-colors"
+          [class.border-murram-500]="method==='CARD'" [class.text-murram-600]="method==='CARD'" [class.border-mabati-200]="method!=='CARD'" [class.text-mabati-400]="method!=='CARD'">
+          Card
         </button>
       </div>
 
       @if (success) {
-        <div class="mt-5 rounded-lg bg-emerald-50 text-emerald-700 text-sm px-4 py-3">{{ success }}</div>
+        <div class="mt-5 rounded-lg bg-tea-50 text-tea-600 text-sm px-4 py-3 border border-tea-100">{{ success }}</div>
       }
       @if (error) {
-        <div class="mt-5 rounded-lg bg-red-50 text-red-700 text-sm px-4 py-3">{{ error }}</div>
+        <div class="mt-5 rounded-lg bg-murram-50 text-murram-600 text-sm px-4 py-3 border border-murram-100">{{ error }}</div>
       }
 
       @if (method === 'MPESA') {
         <form [formGroup]="mpesaForm" (ngSubmit)="payMpesa()" class="mt-5 space-y-3">
           <div>
-            <label class="text-sm font-medium text-slate-700">Amount (KES)</label>
-            <input type="number" formControlName="amount" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
+            <label class="text-sm font-medium text-ink-700">Amount (KES)</label>
+            <input type="number" formControlName="amount" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
           </div>
           <div>
-            <label class="text-sm font-medium text-slate-700">M-Pesa Phone Number</label>
-            <input formControlName="phoneNumber" placeholder="0712345678" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
+            <label class="text-sm font-medium text-ink-700">M-Pesa Phone Number</label>
+            <input formControlName="phoneNumber" placeholder="0712345678" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
           </div>
-          <button type="submit" [disabled]="mpesaForm.invalid || paying" class="w-full rounded-lg bg-emerald-600 text-white font-semibold py-2.5 hover:bg-emerald-700 disabled:opacity-50">
+          <button type="submit" [disabled]="mpesaForm.invalid || paying" class="w-full rounded-full bg-ink-900 text-mist-50 font-semibold py-2.5 hover:bg-murram-600 transition-colors disabled:opacity-50">
             {{ paying ? 'Sending STK push...' : 'Pay with M-Pesa' }}
           </button>
         </form>
       } @else {
         <form [formGroup]="cardForm" (ngSubmit)="payCard()" class="mt-5 space-y-3">
           <div>
-            <label class="text-sm font-medium text-slate-700">Amount (KES)</label>
-            <input type="number" formControlName="amount" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
+            <label class="text-sm font-medium text-ink-700">Amount (KES)</label>
+            <input type="number" formControlName="amount" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
           </div>
           <div>
-            <label class="text-sm font-medium text-slate-700">Email for receipt</label>
-            <input formControlName="email" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
+            <label class="text-sm font-medium text-ink-700">Email for receipt</label>
+            <input formControlName="email" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
           </div>
-          <button type="submit" [disabled]="cardForm.invalid || paying" class="w-full rounded-lg bg-emerald-600 text-white font-semibold py-2.5 hover:bg-emerald-700 disabled:opacity-50">
+          <button type="submit" [disabled]="cardForm.invalid || paying" class="w-full rounded-full bg-ink-900 text-mist-50 font-semibold py-2.5 hover:bg-murram-600 transition-colors disabled:opacity-50">
             {{ paying ? 'Redirecting...' : 'Pay with Card' }}
           </button>
         </form>
       }
     </div>
   } @else if (!loading) {
-    <p class="mt-6 text-slate-500">You need an active lease before you can pay rent.</p>
+    <p class="mt-6 text-mabati-500">You need an active lease before you can pay rent.</p>
   }
   `,
 })

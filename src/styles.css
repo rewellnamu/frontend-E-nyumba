@@ -1,2 +1,113 @@
-/* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-murram-50:  #FBF0EC;
+  --color-murram-100: #F4DCD2;
+  --color-murram-200: #E7B7A2;
+  --color-murram-300: #D6906F;
+  --color-murram-400: #BC6944;
+  --color-murram-500: #9C4A2E;
+  --color-murram-600: #833C24;
+  --color-murram-700: #692F1C;
+  --color-murram-800: #4F2415;
+  --color-murram-900: #38190E;
+
+  --color-tea-50:  #EEF3EF;
+  --color-tea-100: #D3E0D6;
+  --color-tea-200: #A7C1AD;
+  --color-tea-300: #7A9D82;
+  --color-tea-400: #4C7458;
+  --color-tea-500: #2C4A3B;
+  --color-tea-600: #243D31;
+  --color-tea-700: #1C3027;
+  --color-tea-800: #16241E;
+  --color-tea-900: #0F1814;
+
+  --color-mabati-50:  #F7F6F4;
+  --color-mabati-100: #EBE9E4;
+  --color-mabati-200: #D6D2C8;
+  --color-mabati-300: #B7B0A0;
+  --color-mabati-400: #8C8577;
+  --color-mabati-500: #6F695D;
+  --color-mabati-600: #565148;
+  --color-mabati-700: #403C35;
+
+  --color-mist-50:  #F7F5F0;
+  --color-mist-100: #EDEAE1;
+  --color-mist-200: #E1DCCE;
+
+  --color-ink-500: #4A473E;
+  --color-ink-700: #2C2A24;
+  --color-ink-900: #1C1B17;
+
+  --color-gold-400: #DDAB5B;
+  --color-gold-500: #C98A2C;
+  --color-gold-600: #A66F1F;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+  background: var(--color-mist-50);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01" 1;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Stamp badge — the recurring signature motif: unit status, verification, receipts */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  position: relative;
+}
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px dotted currentColor;
+  border-radius: 9999px;
+  opacity: 0.5;
+}
+
+/* Perforated ticket-stub edge for receipts/payment cards */
+.ticket-stub {
+  position: relative;
+}
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 0;
+  border-bottom: 2px dashed var(--color-mabati-300);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.5s ease-out both;
+  }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -14,52 +14,50 @@ import { ImageUploaderComponent } from '../../../shared/image-uploader/image-upl
   imports: [CommonModule, ReactiveFormsModule, RouterLink, ImageUploaderComponent],
   template: `
   @if (property) {
-    <a routerLink="/landlord/properties" class="text-sm text-emerald-700 hover:underline">&larr; All properties</a>
-    <div class="mt-2 flex items-center justify-between">
-      <h1 class="text-2xl font-bold text-slate-900">{{ property.title }}</h1>
-      <button (click)="showUnitForm = !showUnitForm" class="rounded-lg bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 hover:bg-emerald-700 transition">
+    <a routerLink="/landlord/properties" class="font-mono text-xs tracking-widest uppercase text-mabati-500 hover:text-murram-600 transition-colors">&larr; All properties</a>
+    <div class="mt-3 flex items-center justify-between">
+      <h1 class="font-display text-3xl text-ink-900">{{ property.title }}</h1>
+      <button (click)="showUnitForm = !showUnitForm" class="rounded-full bg-ink-900 text-mist-50 text-sm font-semibold px-4 py-2.5 hover:bg-murram-600 transition-colors">
         {{ showUnitForm ? 'Cancel' : '+ Add Unit' }}
       </button>
     </div>
-    <p class="text-slate-500">{{ property.address }}, {{ property.town }}</p>
+    <p class="text-mabati-500 mt-1">{{ property.address }}, {{ property.town }}</p>
 
     @if (showUnitForm) {
-      <form [formGroup]="unitForm" (ngSubmit)="addUnit()" class="mt-6 bg-white rounded-2xl border border-slate-100 shadow-sm p-6 grid sm:grid-cols-3 gap-4">
-        <div><label class="text-sm font-medium text-slate-700">Unit No.</label><input formControlName="unitNumber" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" /></div>
-        <div><label class="text-sm font-medium text-slate-700">Bedrooms</label><input type="number" formControlName="bedrooms" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" /></div>
-        <div><label class="text-sm font-medium text-slate-700">Bathrooms</label><input type="number" formControlName="bathrooms" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" /></div>
-        <div><label class="text-sm font-medium text-slate-700">Rent (KES/mo)</label><input type="number" formControlName="rentAmount" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" /></div>
-        <div><label class="text-sm font-medium text-slate-700">Deposit (KES)</label><input type="number" formControlName="depositAmount" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" /></div>
+      <form [formGroup]="unitForm" (ngSubmit)="addUnit()" class="mt-6 bg-white rounded-2xl border border-mabati-200 shadow-sm p-6 grid sm:grid-cols-3 gap-4">
+        <div><label class="text-sm font-medium text-ink-700">Unit No.</label><input formControlName="unitNumber" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" /></div>
+        <div><label class="text-sm font-medium text-ink-700">Bedrooms</label><input type="number" formControlName="bedrooms" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" /></div>
+        <div><label class="text-sm font-medium text-ink-700">Bathrooms</label><input type="number" formControlName="bathrooms" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" /></div>
+        <div><label class="text-sm font-medium text-ink-700">Rent (KES/mo)</label><input type="number" formControlName="rentAmount" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" /></div>
+        <div><label class="text-sm font-medium text-ink-700">Deposit (KES)</label><input type="number" formControlName="depositAmount" class="mt-1.5 w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" /></div>
         <div class="sm:col-span-3">
-          <label class="text-sm font-medium text-slate-700">Unit photos</label>
-          <div class="mt-1"><app-image-uploader [images]="newUnitImages" (imagesChange)="newUnitImages = $event" /></div>
+          <label class="text-sm font-medium text-ink-700">Unit photos</label>
+          <div class="mt-1.5"><app-image-uploader [images]="newUnitImages" (imagesChange)="newUnitImages = $event" /></div>
         </div>
-        <div class="flex items-end"><button type="submit" [disabled]="unitForm.invalid" class="w-full rounded-lg bg-emerald-600 text-white text-sm font-semibold py-2.5 hover:bg-emerald-700 disabled:opacity-50">Add</button></div>
+        <div class="flex items-end"><button type="submit" [disabled]="unitForm.invalid" class="w-full rounded-full bg-ink-900 text-mist-50 text-sm font-semibold py-2.5 hover:bg-murram-600 transition-colors disabled:opacity-50">Add</button></div>
       </form>
     }
 
     <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       @for (u of units; track u.id) {
-        <div class="rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+        <div class="rounded-xl border border-mabati-200 bg-white shadow-sm overflow-hidden">
           @if (u.images.length) {
             <img [src]="u.images[0]" class="h-28 w-full object-cover" />
           }
           <div class="p-4">
           <div class="flex justify-between items-center">
-            <p class="font-semibold text-slate-800">Unit {{ u.unitNumber }}</p>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
-              [class.bg-emerald-50]="u.status==='VACANT'" [class.text-emerald-700]="u.status==='VACANT'"
-              [class.bg-amber-50]="u.status==='OCCUPIED'" [class.text-amber-700]="u.status==='OCCUPIED'">
+            <p class="font-display text-ink-900">Unit {{ u.unitNumber }}</p>
+            <span class="stamp text-[10px]" [class.text-tea-600]="u.status==='VACANT'" [class.text-gold-600]="u.status==='OCCUPIED'">
               {{ u.status }}
             </span>
           </div>
-          <p class="text-sm text-slate-500 mt-1">{{ u.bedrooms }} bd &middot; {{ u.bathrooms }} ba</p>
-          <p class="mt-2 text-emerald-700 font-bold">KES {{ +u.rentAmount | number }}/mo</p>
-          <div class="mt-3 flex gap-2">
+          <p class="text-sm text-mabati-500 mt-1">{{ u.bedrooms }} bd &middot; {{ u.bathrooms }} ba</p>
+          <p class="mt-2.5 font-mono text-murram-600 font-semibold">KES {{ +u.rentAmount | number }}/mo</p>
+          <div class="mt-3 flex gap-3">
             @if (u.status === 'VACANT') {
-              <button (click)="openLeaseForm(u)" class="text-xs font-semibold text-emerald-700 hover:underline">Assign tenant</button>
+              <button (click)="openLeaseForm(u)" class="text-xs font-semibold text-tea-600 hover:underline">Assign tenant</button>
             }
-            <button (click)="removeUnit(u)" class="text-xs font-semibold text-red-500 hover:underline">Delete</button>
+            <button (click)="removeUnit(u)" class="text-xs font-semibold text-murram-500 hover:underline">Delete</button>
           </div>
           </div>
         </div>
@@ -67,19 +65,19 @@ import { ImageUploaderComponent } from '../../../shared/image-uploader/image-upl
     </div>
 
     @if (leaseFormUnit) {
-      <div class="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+      <div class="fixed inset-0 bg-ink-900/50 flex items-center justify-center p-4 z-50">
         <div class="w-full max-w-md bg-white rounded-2xl p-6 shadow-xl">
-          <h3 class="font-semibold text-slate-900">Assign tenant to Unit {{ leaseFormUnit.unitNumber }}</h3>
+          <h3 class="font-display text-lg text-ink-900">Assign tenant to Unit {{ leaseFormUnit.unitNumber }}</h3>
           <form [formGroup]="leaseForm" (ngSubmit)="submitLease()" class="mt-4 space-y-3">
-            <input formControlName="tenantEmail" placeholder="Tenant email" class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
-            <input formControlName="tenantFirstName" placeholder="First name (if new tenant)" class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
-            <input formControlName="tenantLastName" placeholder="Last name (if new tenant)" class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
-            <input formControlName="tenantPhone" placeholder="Phone (if new tenant)" class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
-            <input type="date" formControlName="startDate" class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
-            @if (leaseError) { <p class="text-sm text-red-600">{{ leaseError }}</p> }
+            <input formControlName="tenantEmail" placeholder="Tenant email" class="w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
+            <input formControlName="tenantFirstName" placeholder="First name (if new tenant)" class="w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
+            <input formControlName="tenantLastName" placeholder="Last name (if new tenant)" class="w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
+            <input formControlName="tenantPhone" placeholder="Phone (if new tenant)" class="w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
+            <input type="date" formControlName="startDate" class="w-full rounded-lg border border-mabati-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-murram-400" />
+            @if (leaseError) { <p class="text-sm text-murram-600">{{ leaseError }}</p> }
             <div class="flex gap-2 pt-2">
-              <button type="button" (click)="leaseFormUnit = null" class="flex-1 rounded-lg border border-slate-200 py-2.5 text-sm font-semibold">Cancel</button>
-              <button type="submit" [disabled]="leaseForm.invalid || leasing" class="flex-1 rounded-lg bg-emerald-600 text-white text-sm font-semibold py-2.5 hover:bg-emerald-700 disabled:opacity-50">
+              <button type="button" (click)="leaseFormUnit = null" class="flex-1 rounded-full border border-mabati-200 py-2.5 text-sm font-semibold text-ink-700">Cancel</button>
+              <button type="submit" [disabled]="leaseForm.invalid || leasing" class="flex-1 rounded-full bg-ink-900 text-mist-50 text-sm font-semibold py-2.5 hover:bg-murram-600 transition-colors disabled:opacity-50">
                 {{ leasing ? 'Saving...' : 'Create Lease' }}
               </button>
             </div>
